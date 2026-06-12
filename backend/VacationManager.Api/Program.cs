@@ -21,7 +21,7 @@ builder.Services.AddApplicationServices();
 builder.Services.AddApplicationValidation();
 builder.Services.AddApplicationDatabase(builder.Configuration);
 builder.Services.AddApplicationRateLimiting(builder.Configuration);
-builder.Services.AddAutoMapper(typeof(Program));
+builder.Services.AddAutoMapper(_ => { }, typeof(Program));
 builder.Services.AddControllers(options =>
 {
     options.Filters.Add<FluentValidationFilter>();
