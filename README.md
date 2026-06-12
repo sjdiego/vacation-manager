@@ -5,7 +5,7 @@ Web application for managing team vacations.
 ## Tech Stack
 
 - **Frontend**: Angular (TypeScript)
-- **Backend**: .NET 8 Web API
+- **Backend**: .NET 10 Web API
 - **Database**: SQLite (current)
 - **Authentication**: Microsoft Entra ID (Azure AD)
 - **Hosting**: Azure Static Web Apps (frontend) + Azure App Service (API)
@@ -23,8 +23,8 @@ vacation-manager/
 
 ### Prerequisites
 
-- Node.js 20+
-- .NET 8 SDK
+- Node.js 22+
+- .NET 10 SDK
 
 ### Frontend
 
