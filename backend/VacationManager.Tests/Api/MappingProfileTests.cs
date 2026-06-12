@@ -1,5 +1,6 @@
 using Xunit;
 using AutoMapper;
+using Microsoft.Extensions.Logging;
 using VacationManager.Api;
 using VacationManager.Core.DTOs;
 using VacationManager.Core.Entities;
@@ -12,7 +13,10 @@ public class MappingProfileTests
 
     public MappingProfileTests()
     {
-        var config = new MapperConfiguration(cfg => cfg.AddProfile<MappingProfile>());
+        var mapperConfig = new MapperConfigurationExpression();
+        mapperConfig.AddProfile<MappingProfile>();
+        using var loggerFactory = LoggerFactory.Create(_ => { });
+        var config = new MapperConfiguration(mapperConfig, loggerFactory);
         _mapper = config.CreateMapper();
     }
 
