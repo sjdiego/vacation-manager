@@ -1,7 +1,7 @@
 using Asp.Versioning.ApiExplorer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace VacationManager.Api.Configuration;
@@ -50,46 +50,6 @@ public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
             }
         });
         
-        options.AddSecurityRequirement(new OpenApiSecurityRequirement
-        {
-            {
-                new OpenApiSecurityScheme
-                {
-                    Reference = new OpenApiReference
-                    {
-                        Type = ReferenceType.SecurityScheme,
-                        Id = "oauth2"
-                    }
-                },
-                new[] { scope }
-            }
-        });
-        
-        // Document Problem Details responses
-        options.MapType<ProblemDetails>(() => new OpenApiSchema
-        {
-            Type = "object",
-            Properties = new Dictionary<string, OpenApiSchema>
-            {
-                ["type"] = new OpenApiSchema { Type = "string" },
-                ["title"] = new OpenApiSchema { Type = "string" },
-                ["status"] = new OpenApiSchema { Type = "integer" },
-                ["detail"] = new OpenApiSchema { Type = "string" },
-                ["instance"] = new OpenApiSchema { Type = "string" },
-                ["traceId"] = new OpenApiSchema { Type = "string", Description = "Request trace identifier" },
-                ["errors"] = new OpenApiSchema 
-                { 
-                    Type = "object",
-                    Description = "Validation errors dictionary",
-                    AdditionalPropertiesAllowed = true,
-                    AdditionalProperties = new OpenApiSchema
-                    {
-                        Type = "array",
-                        Items = new OpenApiSchema { Type = "string" }
-                    }
-                }
-            },
-            AdditionalPropertiesAllowed = true
-        });
+
     }
 }
